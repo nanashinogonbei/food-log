@@ -228,3 +228,20 @@ export async function submitProductRequest(payload: ProductRequestPayload): Prom
 
   return data as ProductRequestResult
 }
+
+/**
+ * 公開中の商品の画像URL（/uploads/products/...）をランダムに取得する（トップページの背景画像用）。
+ */
+export async function fetchRandomProductPhotos(limit = 4): Promise<string[]> {
+  const params = new URLSearchParams({ randomPhotos: '1', limit: String(limit) })
+  const response = await fetch(`${API_BASE_URL}/products.php?${params.toString()}`, {
+    mode: 'cors',
+    credentials: 'include',
+  })
+
+  if (!response.ok) {
+    throw new Error(`画像の取得に失敗しました (status: ${response.status})`)
+  }
+
+  return (await response.json()) as string[]
+}

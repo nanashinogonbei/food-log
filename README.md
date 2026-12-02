@@ -3,10 +3,9 @@
 
 * サイト構成 
 トップページ (/)
--カテゴリー一覧ページ (/category/)
---大カテゴリーページ (/category/[label])
----中カテゴリーページ (/category/[label]/[label])
-----小カテゴリーページ (/category/[label]/[label]/[label])
+-大カテゴリーページ (/category/[label])
+--中カテゴリーページ (/category/[label]/[label])
+---小カテゴリーページ (/category/[label]/[label]/[label])
 -製品ページ (/product/[id])
 -ログインページ (/login)
 

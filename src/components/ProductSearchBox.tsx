@@ -129,7 +129,7 @@ function ProductSearchBox() {
 
       {showSuggestions && (
         <>
-          {isSearching && <p className="elem-message">検索中...</p>}
+          {isSearching && <p className="elem-load">検索中...</p>}
           {error && <p className="elem-error">{error}</p>}
           {!isSearching && !error && candidates.length === 0 && (
             <p className="elem-error">該当する商品が見つかりませんでした。</p>

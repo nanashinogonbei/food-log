@@ -162,6 +162,7 @@ CREATE TABLE `product_photos` (
   `requested_by` int UNSIGNED NOT NULL COMMENT '投稿したユーザーのサイト用ID（users.id）',
   `filename` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `display_order` int UNSIGNED NOT NULL DEFAULT '0',
+  `is_cover` tinyint(1) NOT NULL DEFAULT '0' COMMENT '1=カバー画像（最優先表示）。商品ごとに最大1枚',
   `ip_address` varchar(45) DEFAULT NULL COMMENT 'アップロードしたユーザーのIPアドレス（IPv6対応）',
   `status` enum('pending','approved','rejected') NOT NULL DEFAULT 'pending',
   `created_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '投稿日時',

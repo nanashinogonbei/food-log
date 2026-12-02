@@ -77,10 +77,12 @@ function ImagePage() {
       </button>
 
       <section className="product-content">
+			
         <h2 className="heading -typeB">
           投稿した商品画像
           {!isLoading && !error && <span className="count">（全{photos.length}件）</span>}
         </h2>
+				
         {isLoading && <p>読み込み中...</p>}
         {error && <p className="stack-error">{error}</p>}
         {!isLoading && !error && photos.length === 0 && <p className="stack-error">まだ商品画像を投稿していません。</p>}
@@ -107,12 +109,21 @@ function ImagePage() {
         </ul>
 
         {hasMore && (
-          <p>
-            <button type="button" onClick={() => setVisibleCount((count) => count + PAGE_SIZE)}>
+          <div className="stack-button">
+            <a
+              href="#"
+							className="button-more elem-link"
+              role="button"
+              onClick={(event) => {
+                event.preventDefault()
+                setVisibleCount((count) => count + PAGE_SIZE)
+              }}
+            >
               もっと見る
-            </button>
-          </p>
+            </a>
+          </div>
         )}
+				
       </section>
     </div>
   )

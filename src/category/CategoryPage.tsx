@@ -1,6 +1,8 @@
 import { Link, useParams } from 'react-router-dom'
 import { useCategories } from './useCategories.ts'
-import { findMainCategoryByLabel, getMiddleCategories } from './data.ts'
+import { findMainCategoryByLabel, getDescendantCategories, getMiddleCategories } from './data.ts'
+import FeaturedProductsRanking from '../components/FeaturedProductsRanking.tsx'
+import RecentItems from '../components/RecentItems.tsx'
 import NotFoundPage from '../NotFoundPage.tsx'
 import { useBodyId } from '../components/useBodyId.ts'
 
@@ -25,20 +27,28 @@ function CategoryPage() {
 
   const middleCategories = getMiddleCategories(categories, category.slug)
 
-  return (
-    <div className="page">
-      <h1 className="page__title">{category.name}</h1>
+  // 大カテゴリー自身と、その配下（中カテゴリー・小カテゴリー・細区分）すべてに属する商品を対象にする
+  const categoryIds = [category.slug, ...getDescendantCategories(categories, category.slug).map((c) => c.slug)]
 
-      <div className="card-grid">
-        {middleCategories.map((middleCategory) => (
-          <Link
-            key={middleCategory.slug}
-            to={`/category/${category.label}/${middleCategory.label}`}
-          >
-            {middleCategory.name}
-          </Link>
-        ))}
+  return (
+    <div id="l-content">
+      <div id="l-breadcrumb">
+        <Link to="/">HOME</Link> &gt;{' '}
+        {category.name}
       </div>
+      <h1 className="heading -typeA">{category.name}</h1>
+      <ul className="stack-linkLink -typeA">
+        {middleCategories.map((middleCategory) => (
+          <li key={middleCategory.slug} className="item">
+            <Link to={`/category/${category.label}/${middleCategory.label}`}>
+              {middleCategory.name}
+            </Link>
+          </li>
+        ))}
+      </ul>
+      {/* key: 別の大カテゴリーへ移動したときに、タブ選択や取得済みの表示をリセットして作り直す */}
+      <FeaturedProductsRanking key={`ranking-${category.slug}`} categoryIds={categoryIds} />
+      <RecentItems key={`recent-${category.slug}`} categoryIds={categoryIds} />
     </div>
   )
 }

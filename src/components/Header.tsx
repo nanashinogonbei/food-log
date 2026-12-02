@@ -7,8 +7,8 @@ function Header() {
 
   return (
     <header id="l-header">
-      <Link className="logo" to="/">もぐログ</Link>
-      <nav className="site-header__nav">
+      <Link className="logo" to="/"><img src="/assets/img/logo.png" /></Link>
+      <nav className="nav-log">
         <SignedOut>
           <a href="/login.html">ログイン</a>
         </SignedOut>

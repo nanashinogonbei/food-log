@@ -48,6 +48,9 @@ function App() {
           <UserButton />
         </SignedIn>
       </header>
+      <footer style={{ marginTop: '60px', fontSize: '12px', textAlign: 'center' }}>
+        <p>Copyright (c) もぐログ All Rights Reserved. 無断転載禁止</p>
+      </footer>
     </>
   )
 }

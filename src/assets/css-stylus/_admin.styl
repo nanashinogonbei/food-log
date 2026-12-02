@@ -51,14 +51,29 @@
 				font-size: 1.4rem
 			.stack-photos
 				display: flex
-				gap: 20px
+				gap: 15px
 				margin-top: 20px
 				> .item
 					position: relative
+					display: flex
+					flex-direction: column
+					align-items: center
+					gap: 10px
+					padding: 10px
+					border: 1px solid border-c
+					&.-cover
+						border: 1px solid main-c
+						background-color: bg-hc
 					img
 						width: 100px
 						height: 100px
 						object-fit: contain
+					.button-cover
+						padding: 5px 10px 5px
+						font-size: 1.2rem
+						&[aria-pressed="true"]
+							border: none
+							background-color: #ccc
 
 			.product-form
 				padding: 30px 20px 0

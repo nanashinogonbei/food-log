@@ -8,6 +8,7 @@
 
 
 
+#CATEGORY-BIG,
 #CATEGORY-MIDDLE
 
 	#l-content
@@ -30,19 +31,21 @@
 			display: flex
 			flex-wrap: wrap
 			gap: 12px 10px
+			padding: 20px
 			background-color: bg-c
 			.item
 				width: calc( (100% - 20px) / 3 )
 				background-color: #fff
 				a
+					height: 100%
 					padding: 15px
 					border: 1px solid border-c
 					border-radius: 4px
 					box-shadow: 0 2px 0 border-c
 				a:hover
-					border-color: #F0DACC
-					box-shadow: 0 2px 0 #F0DACC
-					background-color: #FFF3EB
+					border-color: border-hc
+					box-shadow: 0 2px 0 border-hc
+					background-color: bg-hc
 
 
 
@@ -66,7 +69,7 @@
 					&.-active
 						font-weight: bold
 						a
-							background-color: #FFF2EB
+							background-color: bg-hc
 					+ .item
 						border-top: 1px solid #E6E6E6
 					a
@@ -75,7 +78,7 @@
 						background: url(/assets/img/icon-arrow-typeA.svg) no-repeat 15px 19px / 14px auto
 					a:hover
 						font-weight: bold
-						background-color: #FFF2EB
+						background-color: bg-hc
 
 		.cluster-main
 			width: 71%
@@ -87,7 +90,7 @@
 				align-items: center
 				gap: 4%
 				padding: 30px 0
-				border-bottom: 1px solid border-c
+				border-bottom: 1px dashed border-c
 				.cluster-img
 					width: 30%
 					text-align: center

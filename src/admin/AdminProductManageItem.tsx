@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import type { CategoryRecord } from '../category/data.ts'
 import { getCategoryPath, isCategoryPathComplete } from '../category/data.ts'
 import CategoryCascadeSelect from '../components/CategoryCascadeSelect.tsx'
-import { deleteManagedProductPhoto, updateManagedProduct } from './productManage.ts'
+import { deleteManagedProductPhoto, setManagedProductPhotoCover, updateManagedProduct } from './productManage.ts'
 import type { ManagedProductSummary } from './productManage.ts'
 
 // 商品 管理で切り替えられるのは公開(approved)/非公開(private)のみ
@@ -49,6 +49,7 @@ function AdminProductManageItem({
   const [isSaving, setIsSaving] = useState(false)
   const [saveError, setSaveError] = useState<string | null>(null)
   const [deletingPhotoId, setDeletingPhotoId] = useState<number | null>(null)
+  const [coverPhotoId, setCoverPhotoId] = useState<number | null>(null)
   const [photoError, setPhotoError] = useState<string | null>(null)
 
   const itemRef = useRef<HTMLLIElement>(null)
@@ -127,6 +128,21 @@ function AdminProductManageItem({
     }
   }
 
+  // カバー画像（最優先表示）の設定／解除。すでにカバーの写真を押すと解除する
+  const handleToggleCover = async (photoId: number, isCover: boolean) => {
+    setCoverPhotoId(photoId)
+    setPhotoError(null)
+
+    try {
+      await setManagedProductPhotoCover(adminUserId, photoId, !isCover)
+      onUpdated()
+    } catch (err) {
+      setPhotoError(err instanceof Error ? err.message : 'カバー画像の設定に失敗しました')
+    } finally {
+      setCoverPhotoId(null)
+    }
+  }
+
   const isEditActionDisabled = isSaving || categoriesLoading
   const statusLabel = STATUS_LABELS[product.status] ?? product.status
 
@@ -146,8 +162,18 @@ function AdminProductManageItem({
 						{photoError && <p>{photoError}</p>}
 						<ul className="stack-photos">
 							{product.photos.map((photo) => (
-								<li key={photo.id} className="item">
+								<li key={photo.id} className={`item${photo.isCover ? ' -cover' : ''}`}>
 									<img src={`http://production-null.work/food-log${photo.url}`} alt={product.name} />
+									<button
+										type="button"
+										className="button-cover"
+										onClick={() => void handleToggleCover(photo.id, photo.isCover)}
+										disabled={coverPhotoId === photo.id}
+										aria-pressed={photo.isCover}
+										title={photo.isCover ? 'カバー画像を解除' : 'カバー画像（最優先表示）に設定'}
+									>
+										{photo.isCover ? 'カバー中' : 'カバーに設定'}
+									</button>
 									<button
 										type="button"
 										className="button-remove"

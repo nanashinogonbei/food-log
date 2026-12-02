@@ -21,6 +21,10 @@ require __DIR__ . '/db.php';
  * DELETE /api/admin-products-manage.php?adminUserId=xxx&photoId=123
  *   商品写真を1枚削除する（DBのレコードとアップロード済みファイルの両方）。
  *
+ * POST   /api/admin-products-manage.php (action=setCover, adminUserId, photoId, isCover=1|0)
+ *   商品写真をカバー画像（最優先表示）に設定／解除する。カバーは商品ごとに1枚のみで、
+ *   別の写真をカバーに設定すると、それまでのカバーは自動的に解除される。
+ *
  * 管理者かどうかは、フロントの管理者ページ(RequireAdmin)と同様に
  * config.php の admin_user_ids ホワイトリストと突き合わせて判定する
  * （.envのVITE_ADMIN_USER_IDSと同じ値を設定しておくこと）。
@@ -87,7 +91,7 @@ function requireAdminOrExit(string $adminUserId, array $adminUserIds): void
  * 写真削除操作に必要な写真ID(photos[].id)も含める。
  *
  * @param list<array{id:int|string,name:string,category1:int|string|null,category2:int|string|null,distributor:string,manufacturing:string|null,status:string,created_at:string}> $products
- * @return list<array{id:int,name:string,category1:?string,category2:?string,distributor:string,manufacturing:?string,status:string,createdAt:string,photos:list<array{id:int,url:string}>}>
+ * @return list<array{id:int,name:string,category1:?string,category2:?string,distributor:string,manufacturing:?string,status:string,createdAt:string,photos:list<array{id:int,url:string,isCover:bool}>}>
  */
 function attachPhotosAndFormatForManage(PDO $pdo, array $products): array
 {
@@ -97,9 +101,9 @@ function attachPhotosAndFormatForManage(PDO $pdo, array $products): array
     if (count($productIds) > 0) {
         $photoPlaceholders = implode(',', array_fill(0, count($productIds), '?'));
         $photoStmt = $pdo->prepare(
-            "SELECT id, product_id, filename FROM product_photos
+            "SELECT id, product_id, filename, is_cover FROM product_photos
              WHERE product_id IN ($photoPlaceholders) AND status = 'approved'
-             ORDER BY product_id ASC, created_at DESC, display_order ASC, id ASC"
+             ORDER BY product_id ASC, is_cover DESC, created_at DESC, display_order ASC, id ASC"
         );
         $photoStmt->execute($productIds);
 
@@ -109,6 +113,7 @@ function attachPhotosAndFormatForManage(PDO $pdo, array $products): array
             $photosByProductId[$productId][] = [
                 'id' => (int) $photoRow['id'],
                 'url' => UPLOAD_URL_BASE . $photoRow['filename'],
+                'isCover' => (int) $photoRow['is_cover'] === 1,
             ];
         }
     }
@@ -175,6 +180,54 @@ function handleDeletePhoto(array $adminUserIds): void
     }
 }
 
+/**
+ * POST action=setCover: 商品写真をカバー画像（最優先表示）に設定／解除する。
+ * カバーは商品ごとに1枚のため、設定時は同じ商品の他の写真のカバーを解除する。
+ */
+function handleSetCover(): void
+{
+    $photoId = trim((string) ($_POST['photoId'] ?? ''));
+    $isCover = ($_POST['isCover'] ?? '') === '1';
+
+    if ($photoId === '' || !ctype_digit($photoId)) {
+        respondError(400, '写真を指定してください。');
+    }
+
+    $pdo = null;
+
+    try {
+        $pdo = getPdoConnection();
+
+        $stmt = $pdo->prepare("SELECT product_id FROM product_photos WHERE id = :id AND status = 'approved'");
+        $stmt->execute(['id' => $photoId]);
+        $photo = $stmt->fetch();
+
+        if ($photo === false) {
+            respondError(404, '指定された写真が見つかりません。');
+        }
+
+        $pdo->beginTransaction();
+
+        $pdo->prepare('UPDATE product_photos SET is_cover = 0 WHERE product_id = :product_id')
+            ->execute(['product_id' => $photo['product_id']]);
+
+        if ($isCover) {
+            $pdo->prepare('UPDATE product_photos SET is_cover = 1 WHERE id = :id')->execute(['id' => $photoId]);
+        }
+
+        $pdo->commit();
+
+        echo json_encode(['id' => (int) $photoId, 'isCover' => $isCover], JSON_UNESCAPED_UNICODE);
+    } catch (Throwable $e) {
+        if ($pdo instanceof PDO && $pdo->inTransaction()) {
+            $pdo->rollBack();
+        }
+
+        http_response_code(500);
+        echo json_encode(['error' => 'カバー画像の設定に失敗しました。'], JSON_UNESCAPED_UNICODE);
+    }
+}
+
 $config = loadConfig();
 /** @var list<string> $adminUserIds */
 $adminUserIds = $config['admin_user_ids'] ?? [];
@@ -215,6 +268,11 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 
 $adminUserId = trim((string) ($_POST['adminUserId'] ?? ''));
 requireAdminOrExit($adminUserId, $adminUserIds);
+
+if (($_POST['action'] ?? '') === 'setCover') {
+    handleSetCover();
+    exit;
+}
 
 $productId = trim((string) ($_POST['productId'] ?? ''));
 $name = trim((string) ($_POST['name'] ?? ''));

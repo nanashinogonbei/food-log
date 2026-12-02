@@ -9,6 +9,8 @@ const API_BASE_URL = import.meta.env.VITE_API_BASE_URL ?? '/api'
 export interface ManagedProductPhoto {
   id: number
   url: string
+  /** カバー画像（最優先表示）かどうか */
+  isCover: boolean
 }
 
 export interface ManagedProductSummary {
@@ -115,5 +117,32 @@ export async function deleteManagedProductPhoto(adminUserId: string, photoId: nu
 
   if (!response.ok) {
     throw new Error(await extractErrorMessage(response, '写真の削除に失敗しました'))
+  }
+}
+
+/**
+ * 商品写真をカバー画像（最優先表示）に設定／解除する。
+ * カバーは商品ごとに1枚のため、設定すると同じ商品の他の写真のカバーは解除される。
+ */
+export async function setManagedProductPhotoCover(adminUserId: string, photoId: number, isCover: boolean): Promise<void> {
+  const body = new URLSearchParams({
+    action: 'setCover',
+    adminUserId,
+    photoId: String(photoId),
+    isCover: isCover ? '1' : '0',
+  })
+
+  const response = await fetch(`${API_BASE_URL}/admin-products-manage.php`, {
+    method: 'POST',
+    mode: 'cors',
+    credentials: 'include',
+    headers: {
+      'Content-Type': 'application/x-www-form-urlencoded',
+    },
+    body: body.toString(),
+  })
+
+  if (!response.ok) {
+    throw new Error(await extractErrorMessage(response, 'カバー画像の設定に失敗しました'))
   }
 }

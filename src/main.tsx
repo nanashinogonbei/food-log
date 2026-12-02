@@ -1,10 +1,11 @@
-import { StrictMode } from 'react'
+import { StrictMode, useEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { BrowserRouter, Link, Route, Routes } from 'react-router-dom'
 import { ClerkProvider } from '@clerk/clerk-react'
 import { jaJP } from '@clerk/localizations'
 import './assets/css/common.css'
 import Header from './components/Header.tsx'
+import Footer from './components/Footer.tsx'
 import RequireAuth from './components/RequireAuth.tsx'
 import RequireAdmin from './components/RequireAdmin.tsx'
 import AdminPage from './admin/AdminPage.tsx'
@@ -23,6 +24,8 @@ import SubCategoryPage from './category/SubCategoryPage.tsx'
 import { useCategories } from './category/useCategories.ts'
 import { getMainCategories, getMiddleCategories } from './category/data.ts'
 import ProductPage from './product/ProductPage.tsx'
+import { fetchRandomProductPhotos } from './product/data.ts'
+import { PHOTO_BASE_URL } from './product/photoRequest.ts'
 import MyPage from './mypage/MyPage.tsx'
 import RequestPage from './mypage/RequestPage.tsx'
 import RequestPostPage from './mypage/RequestPostPage.tsx'
@@ -35,21 +38,41 @@ import UserValuationPage from './user/UserValuationPage.tsx'
 import SignUpCompletePage from './user/SignUpCompletePage.tsx'
 import NotFoundPage from './NotFoundPage.tsx'
 
+const BG_IMAGE_COUNT = 4
+const DEFAULT_BG_IMAGE = './assets/img/top-kv06_re7.webp'
+
 // トップページ (/)
 function TopPage() {
 	useBodyId('TOP')
 	const { categories, isLoading, error } = useCategories()
 	const mainCategories = getMainCategories(categories)
+	// .product-fv の背景画像: アップロード済みの商品画像からランダムに取得する（取得できない間・失敗時は既定の画像）
+	const [bgPhotos, setBgPhotos] = useState<string[]>([])
+
+	useEffect(() => {
+		let isMounted = true
+		fetchRandomProductPhotos(BG_IMAGE_COUNT)
+			.then((photos) => {
+				if (isMounted) {
+					setBgPhotos(photos)
+				}
+			})
+			.catch(() => {})
+		return () => {
+			isMounted = false
+		}
+	}, [])
 
 	return (
 		<>
 	
 			<div className="product-fv">
 				<ul className="list-bg">
-					<li className="item"><img src="./assets/img/top-kv06_re7.webp" /></li>
-					<li className="item"><img src="./assets/img/top-kv06_re7.webp" /></li>
-					<li className="item"><img src="./assets/img/top-kv06_re7.webp" /></li>
-					<li className="item"><img src="./assets/img/top-kv06_re7.webp" /></li>
+					{Array.from({ length: BG_IMAGE_COUNT }, (_, index) => (
+						<li key={index} className="item">
+							<img src={bgPhotos.length > 0 ? `${PHOTO_BASE_URL}${bgPhotos[index % bgPhotos.length]}` : DEFAULT_BG_IMAGE} alt="" />
+						</li>
+					))}
 				</ul>
 				<ProductSearchBox />
 			</div>
@@ -237,6 +260,7 @@ function App() {
         />
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
+      <Footer />
     </>
   )
 }

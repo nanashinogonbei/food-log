@@ -55,6 +55,8 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
  * GET /api/products.php?recent=1[&categoryIds=1,9,39]
  *   最近追加された（承認済みの）商品を新しい順に最大5件返す（トップページ／中カテゴリーページの「最近追加」の商品タブ用）。
  *   categoryIds を付けると、そのカテゴリーに属する商品だけに絞り込む。
+ * GET /api/products.php?randomPhotos=1[&limit=4]
+ *   公開中の商品の画像URLをランダムに返す（トップページの背景画像用）。limit は1〜12（既定4）。
  * id, name, userId, recent, categoryIds はこの優先順位で1つだけ処理する。いずれも未指定の場合は空を返す。
  * ただし id 指定時は userId を同時に指定してもよい（上記の pending 取得の判定に使う）。
  */
@@ -63,6 +65,11 @@ function handleListProducts(): void
     $id = trim((string) ($_GET['id'] ?? ''));
     $name = trim((string) ($_GET['name'] ?? ''));
     $userId = trim((string) ($_GET['userId'] ?? ''));
+
+    if (($_GET['randomPhotos'] ?? '') === '1') {
+        handleRandomPhotos((int) ($_GET['limit'] ?? 4));
+        return;
+    }
 
     if ($id !== '') {
         handleGetProductById($id, $userId);
@@ -122,6 +129,34 @@ function handleListProducts(): void
     } catch (Throwable $e) {
         http_response_code(500);
         echo json_encode(['error' => '商品一覧の取得に失敗しました。'], JSON_UNESCAPED_UNICODE);
+    }
+}
+
+/**
+ * 公開中(approved)の商品の、承認済みの画像URLをランダムに返す（トップページの背景画像用）。
+ */
+function handleRandomPhotos(int $limit): void
+{
+    $limit = min(max($limit, 1), 12);
+
+    try {
+        $pdo = getPdoConnection();
+        $stmt = $pdo->query(
+            "SELECT ph.filename
+             FROM product_photos ph
+             INNER JOIN products pr ON pr.id = ph.product_id
+             WHERE ph.status = 'approved' AND pr.status = 'approved'
+             ORDER BY RAND()
+             LIMIT $limit"
+        );
+
+        echo json_encode(
+            array_map(static fn (array $row): string => UPLOAD_URL_BASE . $row['filename'], $stmt->fetchAll()),
+            JSON_UNESCAPED_UNICODE
+        );
+    } catch (Throwable $e) {
+        http_response_code(500);
+        echo json_encode(['error' => '画像の取得に失敗しました。'], JSON_UNESCAPED_UNICODE);
     }
 }
 
@@ -292,7 +327,7 @@ function attachPhotosAndFormat(PDO $pdo, array $products): array
         $photoStmt = $pdo->prepare(
             "SELECT id, product_id, filename, created_at FROM product_photos
              WHERE product_id IN ($photoPlaceholders) AND status = 'approved'
-             ORDER BY product_id ASC, created_at DESC, display_order ASC, id ASC"
+             ORDER BY product_id ASC, is_cover DESC, created_at DESC, display_order ASC, id ASC"
         );
         $photoStmt->execute($productIds);
 
@@ -313,7 +348,7 @@ function attachPhotosAndFormat(PDO $pdo, array $products): array
              FROM product_photos ph
              INNER JOIN users u ON u.id = ph.requested_by
              WHERE ph.product_id IN ($photoPlaceholders) AND ph.status = 'approved'
-             ORDER BY ph.product_id ASC, ph.created_at DESC, ph.display_order ASC, ph.id ASC"
+             ORDER BY ph.product_id ASC, ph.is_cover DESC, ph.created_at DESC, ph.display_order ASC, ph.id ASC"
         );
         $detailStmt->execute($productIds);
 
