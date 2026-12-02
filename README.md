@@ -7,7 +7,9 @@
 --中カテゴリーページ (/category/[label]/[label])
 ---小カテゴリーページ (/category/[label]/[label]/[label])
 -製品ページ (/product/[id])
--ログインページ (/login)
+
+-サインインページ (/signin)
+-アカウント作成ページ (/signup)
 
 -ユーザページ(/user/[userID])
 

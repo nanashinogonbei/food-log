@@ -17,9 +17,9 @@ function SignUpCompletePage() {
 
   useEffect(() => {
     if (isLoaded && !isSignedIn) {
-      window.location.href = '/login.html'
+      navigate('/login', { replace: true })
     }
-  }, [isLoaded, isSignedIn])
+  }, [isLoaded, isSignedIn, navigate])
 
   useEffect(() => {
     if (profile) {

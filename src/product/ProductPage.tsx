@@ -133,7 +133,7 @@ function ProductPage() {
 								<>
 									<SignedIn>{user && <ProductPhotoRequest productId={product.id} userId={user.id} />}</SignedIn>
 									<SignedOut>
-										<p className="stack-photoRequest -login"><a href="/login.html" className="elem-link">ログイン</a>すると、この商品の画像を投稿できます。</p>
+										<p className="stack-photoRequest -login"><Link to="/login" className="elem-link">ログイン</Link>すると、この商品の画像を投稿できます。</p>
 									</SignedOut>
 								</>
 							) : null
@@ -194,7 +194,7 @@ function ProductPage() {
 		  )}
 		  <SignedOut>
 				<div class="stack-valuation">
-					<p><a href="/login.html" className="elem-link">ログイン</a>すると、この製品を評価できます。</p>
+					<p><Link to="/login" className="elem-link">ログイン</Link>すると、この製品を評価できます。</p>
 				</div>
 		  </SignedOut>
 

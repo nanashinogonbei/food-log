@@ -10,11 +10,14 @@ function Header() {
       <Link className="logo" to="/"><img src="/assets/img/logo.png" /></Link>
       <nav className="nav-log">
         <SignedOut>
-          <a href="/login.html">ログイン</a>
+          <Link to="/signup" className="signup">新規会員登録</Link>
+					<Link to="/signin" className="signin">ログイン</Link>
         </SignedOut>
         <SignedIn>
-          {profile && <Link to={`/mypage/${profile.publicId}`}>マイページ</Link>}
-          <UserButton />
+					<div className="mypage">
+						{profile && <Link to={`/mypage/${profile.publicId}`}>マイページ</Link>}
+						<UserButton />
+					</div>
         </SignedIn>
       </nav>
     </header>

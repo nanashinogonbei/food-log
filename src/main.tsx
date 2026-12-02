@@ -6,6 +6,8 @@ import { jaJP } from '@clerk/localizations'
 import './assets/css/common.css'
 import Header from './components/Header.tsx'
 import Footer from './components/Footer.tsx'
+import SignInPage from './login/SignInPage.tsx'
+import SignUpPage from './login/SignUpPage.tsx'
 import RequireAuth from './components/RequireAuth.tsx'
 import RequireAdmin from './components/RequireAdmin.tsx'
 import AdminPage from './admin/AdminPage.tsx'
@@ -183,6 +185,10 @@ function App() {
           }
         />
         {/* アカウント作成直後の遷移先: users に登録して、ユーザー情報 編集ページへ移動する */}
+        {/* ログイン */}
+        <Route path="/signin" element={<SignInPage />} />
+        {/* アカウント作成 */}
+        <Route path="/signup" element={<SignUpPage />} />
         <Route path="/signup-complete" element={<SignUpCompletePage />} />
         {/* ユーザーページ（誰でも閲覧可）: そのユーザーの評価一覧 */}
         <Route path="/user/:userId" element={<UserValuationPage />} />
