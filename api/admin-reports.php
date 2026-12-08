@@ -27,6 +27,7 @@ const SCORE_LABELS = [
     'poor' => 'イマイチ',
     'like' => '好き',
     'love' => '大好き',
+    'comment' => 'コメントのみ',
 ];
 
 header('Content-Type: application/json; charset=utf-8');

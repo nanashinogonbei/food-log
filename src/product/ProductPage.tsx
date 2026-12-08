@@ -14,7 +14,7 @@ import { PlaceValue } from '../valuation/PurchasePlace.tsx'
 import { useCurrentUserProfile } from '../user/useUserProfile.ts'
 import ProductImages from './ProductImages.tsx'
 import ProductPhotoRequest from './ProductPhotoRequest.tsx'
-type ValuationTab = 'positive' | 'negative'
+type ValuationTab = 'positive' | 'negative' | 'comment'
 
 // 公開以外のステータスの商品（投稿者本人のみ閲覧可）は、商品名の先頭にステータスを付けて表示する
 const PRODUCT_STATUS_PREFIXES: Record<string, string> = {
@@ -47,9 +47,12 @@ function ProductPage() {
 
   // 「好き・大好き」＝ポジティブ、「イマイチ」＝ネガティブでタブ表示を分ける（デフォルトはポジティブ）
   const [valuationTab, setValuationTab] = useState<ValuationTab>('positive')
-  const positiveValuations = valuations.filter((valuation) => valuation.score !== 'poor')
+  // 「コメントのみ」は好き嫌いを伴わないため、独立したタブにする
+  const positiveValuations = valuations.filter((valuation) => valuation.score === 'like' || valuation.score === 'love')
   const negativeValuations = valuations.filter((valuation) => valuation.score === 'poor')
-  const visibleValuations = valuationTab === 'positive' ? positiveValuations : negativeValuations
+  const commentValuations = valuations.filter((valuation) => valuation.score === 'comment')
+  const visibleValuations =
+    valuationTab === 'positive' ? positiveValuations : valuationTab === 'negative' ? negativeValuations : commentValuations
 
   const handleEvaluateClick = () => {
     if (!user || !product || !profile) {
@@ -220,6 +223,21 @@ function ProductPage() {
 							}}
 						>
 							ポジティブ評価（{positiveValuations.length}）
+						</a>
+						<a
+							role="tab"
+							tabIndex={0}
+							aria-selected={valuationTab === 'comment'}
+							className={`item${valuationTab === 'comment' ? ' -active' : ''}`}
+							onClick={() => setValuationTab('comment')}
+							onKeyDown={(e) => {
+								if (e.key === 'Enter' || e.key === ' ') {
+									e.preventDefault()
+									setValuationTab('comment')
+								}
+							}}
+						>
+							コメントのみ（{commentValuations.length}）
 						</a>
 						<a
 							role="tab"

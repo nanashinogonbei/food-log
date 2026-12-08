@@ -1,12 +1,13 @@
 // PHP API (api/valuations.php) へ商品評価を送信・取得する
 
-export type ValuationScore = 'poor' | 'like' | 'love'
+export type ValuationScore = 'poor' | 'like' | 'love' | 'comment'
 
-/** 評価の選択肢（イマイチ/好き/大好き）。フォームの単一選択に使う。 */
+/** 評価の選択肢（イマイチ/好き/大好き/コメントのみ）。フォームの単一選択に使う。 */
 export const VALUATION_SCORE_OPTIONS: { value: ValuationScore; label: string }[] = [
-  { value: 'poor', label: 'イマイチ' },
-  { value: 'like', label: '好き' },
   { value: 'love', label: '大好き' },
+  { value: 'like', label: '好き' },
+  { value: 'comment', label: 'コメントのみ' },
+  { value: 'poor', label: 'イマイチ' },
 ]
 
 /** 購入場所の種別 */

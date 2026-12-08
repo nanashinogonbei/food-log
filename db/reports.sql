@@ -21,7 +21,7 @@ CREATE TABLE `valuation_reports` (
   `product_id` int UNSIGNED NOT NULL,
   `reported_user_id` int UNSIGNED NOT NULL COMMENT '通報された評価の投稿者のサイト用ユーザーID（users.id）',
   `reporter_user_id` int UNSIGNED NOT NULL COMMENT '通報したユーザーのサイト用ユーザーID（users.id）',
-  `valuation_score` enum('poor','like','love') NOT NULL COMMENT '通報時点の評価',
+  `valuation_score` enum('poor','like','love','comment') NOT NULL COMMENT '通報時点の評価',
   `valuation_comment` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '通報時点の評価コメント（控え）',
   `reason` varchar(500) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '通報理由（必須）',
   `status` enum('pending','dismissed') NOT NULL DEFAULT 'pending' COMMENT 'pending=有効（カウント対象） / dismissed=棄却（カウント対象外）',

@@ -19,7 +19,7 @@ CREATE TABLE `product_valuations` (
   `id` int UNSIGNED NOT NULL AUTO_INCREMENT,
   `product_id` int UNSIGNED NOT NULL,
   `user_id` int UNSIGNED NOT NULL COMMENT '投稿者のサイト用ユーザーID（users.id）',
-  `score` enum('poor','like','love') NOT NULL COMMENT 'poor=イマイチ / like=好き / love=大好き',
+  `score` enum('poor','like','love','comment') NOT NULL COMMENT 'poor=イマイチ / like=好き / love=大好き / comment=コメントのみ',
   `comment` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `purchase_price` varchar(10) DEFAULT NULL COMMENT '半角数字のみ、10桁以内',
   `purchase_region` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL COMMENT '購入地域（◯◯県〇〇市〇〇区）任意',
