@@ -67,7 +67,7 @@ function TopPage() {
 
 	return (
 		<>
-	
+
 			<div className="product-fv">
 				<ul className="list-bg">
 					{Array.from({ length: BG_IMAGE_COUNT }, (_, index) => (
@@ -81,8 +81,8 @@ function TopPage() {
 
 			<div className="product-content">
 				<section className="product-category">
-				
-					{isLoading && <p>読み込み中...</p>}
+
+					{isLoading && <p className="stack-loading">読み込み中...</p>}
 					{error && <p>{error}</p>}
 					{mainCategories.map((category) => {
 						const middleCategories = getMiddleCategories(categories, category.slug)
@@ -106,15 +106,15 @@ function TopPage() {
 							</div>
 						)
 					})}
-					
+
 				</section>
-				
+
 				<aside className="product-subContent">
 					<FeaturedProductsRanking />
 					<RecentItems />
 				</aside>
 			</div>
-			
+
 		</>
 	)
 }

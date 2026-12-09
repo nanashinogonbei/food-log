@@ -44,7 +44,11 @@ function SubCategoryPage() {
   } = useProductsByCategory(categoryIds)
 
   if (isCategoriesLoading) {
-    return <div className="page">読み込み中...</div>
+		return (
+			<div className="page-load">
+				<p className="stack-loading">読み込み中...</p>
+			</div>
+		)
   }
 
   if (categoriesError) {
@@ -57,18 +61,18 @@ function SubCategoryPage() {
 
   return (
 	 	<div id="l-content">
-		
+
 			<div id="l-breadcrumb">
 				<Link to="/">HOME</Link> &gt;{' '}
         <Link to={`/category/${category.label}`}>{category.name}</Link> &gt;{' '}
         <Link to={`/category/${category.label}/${middleCategory.label}`}>{middleCategory.name}</Link> &gt;{' '}
         {subCategory.name}
 			</div>
-			
+
 			<h1 className="heading -typeA">{subCategory.name}</h1>
 
 			<div className="product-content">
-			
+
 				<div className="cluster-side">
 					{childCategories.length > 0 && (
 					<ul className="stack-categoryList">
@@ -98,8 +102,8 @@ function SubCategoryPage() {
 				</div>
 
 				<div className="cluster-main">
-					
-					{isProductsLoading && <p>読み込み中...</p>}
+
+					{isProductsLoading && <p className="stack-loading">読み込み中...</p>}
 					{productsError && <p>{productsError}</p>}
 
 					{!isProductsLoading && !productsError && products.length === 0 && <p>該当する商品はまだありません。</p>}
@@ -128,9 +132,9 @@ function SubCategoryPage() {
 					))}
 					</div>
 				</div>
-				
+
 			</div>
-		
+
     </div>
   )
 }

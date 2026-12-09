@@ -83,7 +83,7 @@ function UserPage() {
 
       <h1 className="heading -typeA">ユーザー情報 編集</h1>
 
-      {isLoading && <p>読み込み中...</p>}
+      {isLoading && <p className="stack-loading">読み込み中...</p>}
       {loadError && <p className="stack-error">{loadError}</p>}
 
       {!isLoading && !loadError && (

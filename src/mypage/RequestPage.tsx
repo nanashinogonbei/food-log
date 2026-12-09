@@ -51,7 +51,7 @@ function RequestPage() {
 				申請した商品
 				{!isLoading && !error && <span className="count">（全{products.length}件）</span>}
 			</h2>
-			{isLoading && <p>読み込み中...</p>}
+			{isLoading && <p className="stack-loading">読み込み中...</p>}
 			{error && <p className="stack-error">{error}</p>}
 			{!isLoading && !error && products.length === 0 && <p className="stack-error">まだ商品を申請していません。</p>}
 

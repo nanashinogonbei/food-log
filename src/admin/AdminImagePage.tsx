@@ -97,7 +97,7 @@ function AdminImagePage() {
           {!isLoading && !error && <span className="count">（全{requests.length}件）</span>}
         </h2>
 
-        {isLoading && <p>読み込み中...</p>}
+        {isLoading && <p className="stack-loading">読み込み中...</p>}
         {error && <p>{error}</p>}
         {actionError && <p className="stack-error">{actionError}</p>}
         {!isLoading && !error && requests.length === 0 && <p>承認待ちの画像はありません。</p>}
@@ -110,7 +110,6 @@ function AdminImagePage() {
                   <a href={`${PHOTO_BASE_URL}${request.url}`} target="_blank" rel="noreferrer">
                     <img src={`${PHOTO_BASE_URL}${request.url}`} alt={`${request.productName}の申請画像`} loading="lazy" />
                   </a>
-                  <figcaption>{formatJapaneseDate(request.createdAt)} 申請</figcaption>
                 </figure>
                 <div className="cluster-info">
                   <p className="elem-name">
@@ -119,6 +118,9 @@ function AdminImagePage() {
                   <p className="elem-metaUser">
                     申請者: <Link to={`/user/${request.requestedBy}`} className="elem-link" target="_blank">{request.requestedBy}</Link>
                   </p>
+									<p className="elem-metaDate">
+										申請日: {formatJapaneseDate(request.createdAt)}
+									</p>
                   <div className="stack-actions">
                     <button
                       type="button"
@@ -130,7 +132,7 @@ function AdminImagePage() {
                     </button>
                     <button
                       type="button"
-                      className="elem-button -typeA -reject"
+                      className="elem-button -typeA"
                       disabled={processingId !== null}
                       onClick={() => handleReview(request, 'reject')}
                     >

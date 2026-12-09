@@ -12,7 +12,11 @@ function CategoryPage() {
   const { categories, isLoading, error } = useCategories()
 
   if (isLoading) {
-    return <div className="page">読み込み中...</div>
+		return (
+			<div className="page-load">
+				<p className="stack-loading">読み込み中...</p>
+			</div>
+		)
   }
 
   if (error) {

@@ -60,7 +60,7 @@ function AdminProductApprovalPage() {
 
   return (
     <div id="l-content">
-      
+
 			<div id="l-breadcrumb">
         <Link to="/">HOME</Link> &gt;{' '}
         <Link to="/admin">管理者ページ</Link> &gt;{' '}
@@ -70,13 +70,13 @@ function AdminProductApprovalPage() {
       <h1 className="heading -typeA">商品承認 管理</h1>
 
       <section className="product-content">
-        
+
 				<h2 className="heading -typeB">
           商品申請一覧
           {!isLoading && !error && <span className="count">（全{products.length}件）</span>}
         </h2>
-				
-        {isLoading && <p>読み込み中...</p>}
+
+        {isLoading && <p className="stack-loading">読み込み中...</p>}
         {error && <p>{error}</p>}
         {!isLoading && !error && products.length === 0 && <p>商品申請はまだありません。</p>}
         {!isLoading && !error && (
@@ -95,9 +95,9 @@ function AdminProductApprovalPage() {
           </ul>
         </>
         )}
-				
+
       </section>
-			
+
     </div>
   )
 }

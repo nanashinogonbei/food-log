@@ -9,10 +9,16 @@
 
 
 #CATEGORY-BIG,
-#CATEGORY-MIDDLE
+#CATEGORY-MIDDLE,
+#CATEGORY-SMALL
 
 	#l-content
-		margin-top: 22px
+		margin-top: 15px
+
+
+
+#CATEGORY-BIG,
+#CATEGORY-MIDDLE
 
 	.product-pickup.-ranking
 		margin: 60px 0
@@ -50,9 +56,6 @@
 
 
 #CATEGORY-SMALL
-	
-	#l-content
-		margin-top: 15px
 	
 	.product-content
 		display: flex
@@ -104,6 +107,24 @@
 						font-weight: bold
 
 
+
+
+
+/*
+ *	width: ~1039px
+ */
+@media (max-width: 1039px)
+
+	#CATEGORY-SMALL
+		
+		.product-content
+			gap: 0 30px
+			
+			.cluster-side
+				width: calc( 30% - 15px )
+				
+			.cluster-main
+				width: calc( 70% - 15px )
 
 
 

@@ -6,7 +6,7 @@ function CategoryListPage() {
   const { categories, isLoading, error } = useCategories()
 
   if (isLoading) {
-    return <div className="page">読み込み中...</div>
+    return <div className="stack-loading">読み込み中...</div>
   }
 
   if (error) {

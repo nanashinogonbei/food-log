@@ -118,7 +118,7 @@ function AdminReportPage() {
             <span className="count">（有効 {pendingCount}件 / 表示中 {visibleReports.length}件）</span>
           )}
         </h2>
-        {isLoading && <p>読み込み中...</p>}
+        {isLoading && <p className="stack-loading">読み込み中...</p>}
         {error && <p>{error}</p>}
         {updateError && <p>{updateError}</p>}
         {!isLoading && !error && visibleReports.length === 0 && <p>該当する通報はありません。</p>}
@@ -129,7 +129,7 @@ function AdminReportPage() {
             {visibleReports.map((report) => (
               <li key={report.id} className="item">
 								<div className="inner">
-								
+
 									<p className="elem-name">
 										<Link to={`/product/${report.productId}`}>{report.productName ?? `商品ID: ${report.productId}`}</Link>
 										<span
@@ -182,7 +182,7 @@ function AdminReportPage() {
 									</table>
 
 								</div>
-								
+
 								<div className="stack-button">
 									{report.status === 'pending' ? (
 										<button
@@ -204,7 +204,7 @@ function AdminReportPage() {
 										</button>
 									)}
 								</div>
-								
+
               </li>
             ))}
           </ul>

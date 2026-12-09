@@ -88,13 +88,13 @@ function ImagePage() {
       </button>
 
       <section className="product-content">
-			
+
         <h2 className="heading -typeB">
           投稿した商品画像
           {!isLoading && !error && <span className="count">（{groups.length}商品・全{photos.length}枚）</span>}
         </h2>
-				
-        {isLoading && <p>読み込み中...</p>}
+
+        {isLoading && <p className="stack-loading">読み込み中...</p>}
         {error && <p className="stack-error">{error}</p>}
         {!isLoading && !error && photos.length === 0 && <p className="stack-error">まだ商品画像を投稿していません。</p>}
 
@@ -138,7 +138,7 @@ function ImagePage() {
             </a>
           </div>
         )}
-				
+
       </section>
     </div>
   )

@@ -67,7 +67,7 @@ function UserValuationPage() {
           投稿した評価
           {!isLoading && !error && <span className="count">（全{valuations.length}件）</span>}
         </h2>
-        {isLoading && <p className="stack-load">読み込み中...</p>}
+        {isLoading && <p className="stack-loading">読み込み中...</p>}
         {(error || profileError) && <p className="stack-error">{error ?? profileError}</p>}
         {!isLoading && !error && valuations.length === 0 && <p className="stack-error">まだ評価が投稿されていません。</p>}
 

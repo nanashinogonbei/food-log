@@ -63,12 +63,12 @@ function ValuationPage() {
 
 
 			<section className="product-content">
-			
+
 				<h2 className="heading -typeB">
 					投稿した評価
 					{!isLoading && !error && <span className="count">（全{valuations.length}件）</span>}
 				</h2>
-				{isLoading && <p className="stack-load">読み込み中...</p>}
+				{isLoading && <p className="stack-loading">読み込み中...</p>}
 				{error && <p className="stack-error">{error}</p>}
 				{!isLoading && !error && valuations.length === 0 && <p className="stack-error">まだ評価を投稿していません。</p>}
 
@@ -145,9 +145,9 @@ function ValuationPage() {
 						</button>
 					</p>
 				)}
-			
+
 			</section>
-			
+
     </div>
   )
 }

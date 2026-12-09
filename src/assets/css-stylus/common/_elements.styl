@@ -122,7 +122,7 @@
 				&:hover
 					border-bottom: 1px solid #555
 					background-color: #888
-	
+
 .stack-linkLink
 	&.-typeA
 		display: flex
@@ -176,6 +176,17 @@
 * box
 ********************/
 
+.page-load
+	display: flex
+	justify-content: center
+	align-items: center
+	padding-top: 60px
+	height: calc(100vh - 196px)
+	.stack-loading
+		padding: 0 0 1px 22px
+		font-weight: bold
+		background: url(/assets/img/icon-load.svg) no-repeat 0 2px / 18px auto
+
 .stack-selectUI
 	display: flex
 	gap: 20px
@@ -192,6 +203,12 @@
 	color: #00B200
 	font-weight: bold
 	background: #EBFAEB url(/assets/img/icon-check.svg) no-repeat 20px 15px / 18px auto
+
+.stack-loading
+	display: table
+	margin: 0 auto
+	padding: 20px 0 1px 22px
+	background: url(/assets/img/icon-load.svg) no-repeat 0 22px / 18px auto
 
 .stack-load
 	margin-bottom: 30px
@@ -225,10 +242,10 @@
 
 
 .product-pickup
-	
+
 	.heading
 		font-weight: bold
-				
+
 	.elem-functionTxt
 		padding: 20px
 		line-height: 1.4
@@ -294,7 +311,7 @@
 	cursor: pointer
 	+ .elem-button
 		margin-left: 20px
-	
+
 	&.-typeA
 		top: 0
 		min-width: 250px
@@ -336,7 +353,7 @@
 		margin-right: 6px
 		background: url(/assets/img/icon-arrow-typeA.svg) no-repeat 0 0 / 14px auto
 		transform: rotate(90deg)
-	
+
 
 
 /********************
@@ -439,8 +456,8 @@
 		text-decoration: underline
 	&:hover
 		color: main-c
-		text-decoration: none	
-		
+		text-decoration: none
+
 	&.-typeA
 		padding: 0 0 0 20px
 		background: url(/assets/img/icon-arrow-typeA.svg) no-repeat 0 7px / 14px auto
@@ -487,7 +504,7 @@ input[type="radio"]
 select
 	padding: 15px
 	border: 1px solid #ccc
-	border-radius: 6px	
+	border-radius: 6px
 
 
 .product-form
@@ -574,7 +591,3 @@ select
 	/********************
 	* btn
 	********************/
-
-
-
-

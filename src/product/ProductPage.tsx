@@ -83,13 +83,13 @@ function ProductPage() {
     }
   }
 
-  if (isLoading) {
-    return (
-      <div className="page">
-        <p>読み込み中...</p>
-      </div>
-    )
-  }
+	if (isLoading) {
+		return (
+			<div className="page-load">
+				<p className="stack-loading">読み込み中...</p>
+			</div>
+		)
+	}
 
   if (error) {
     return (
@@ -146,7 +146,7 @@ function ProductPage() {
 
 				<div className="cluster-txt">
 					<h1 className="heading -typeA">{PRODUCT_STATUS_PREFIXES[product.status] ?? ''}{product.name}</h1>
-					
+
 					{categoryPaths.length > 0 && (
 						<div className="stack-catgory" aria-label="カテゴリー">
 							{categoryPaths.map((path) => (
@@ -154,13 +154,13 @@ function ProductPage() {
 							))}
 						</div>
 					)}
-					
+
 					{product.requester && (
 						<p className="elem-requester">
 							申請者: <Link to={`/user/${product.requester.userId}`} className="elem-link">{product.requester.userDisplayName || 'ユーザー'}</Link>さん
 						</p>
 					)}
-					
+
 					{priceRange && (
 						<div className="stack-price">
 							<h2 className="heading -typeD">価格帯</h2>
@@ -170,12 +170,12 @@ function ProductPage() {
 							<p className="elem-notes -typeA">※ユーザの投稿から算出</p>
 						</div>
 					)}
-					
+
 					<div className="stack-company">
 						<div className="cluster-distributor">
 							<h2 className="heading -typeD">販売会社</h2>
 							<div>{product.distributor}</div>
-						</div>					
+						</div>
 						{product.manufacturing && (
 							<div className="cluster-manufacturing">
 								<h2 className="heading -typeD">製造会社</h2>
@@ -183,7 +183,7 @@ function ProductPage() {
 							</div>
 						)}
 					</div>
-					
+
 				</div>
 			</section>
 
@@ -203,9 +203,9 @@ function ProductPage() {
 
 
 			<section className="product-valuation">
-			
+
 				<h2 className="heading -typeC">みんなの評価</h2>
-				{isValuationsLoading && <p>読み込み中...</p>}
+				{isValuationsLoading && <p className="stack-loading">読み込み中...</p>}
 				{valuationsError && <p>{valuationsError}</p>}
 				{!isValuationsLoading && (
 					<div className="stack-tabs" role="tablist">
@@ -256,10 +256,10 @@ function ProductPage() {
 						</a>
 					</div>
 				)}
-				
+
 				{!isValuationsLoading && valuations.length === 0 && <p className="elem-noneTxt">まだ評価がありません。</p>}
 				{!isValuationsLoading && valuations.length > 0 && visibleValuations.length === 0 && ( <p className="elem-noneTxt">該当する評価はまだありません。</p> )}
-				
+
 				<ul className="stack-listValuation">
 					{visibleValuations.map((valuation) => (
 						<li key={valuation.id} className="item">
@@ -318,8 +318,8 @@ function ProductPage() {
 					))}
 				</ul>
 			</section>
-			
-			
+
+
     </div>
   )
 }

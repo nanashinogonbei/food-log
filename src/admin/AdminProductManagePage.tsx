@@ -76,7 +76,7 @@ function AdminProductManagePage() {
       <h1 className="heading -typeA">商品 管理</h1>
 
       <section className="product-content">
-			
+
         <div className="stack-leadSearch">
           <p className="elem-label"><label htmlFor="admin-product-search-input">商品名で検索</label></p>
           <div className="elem-parts">
@@ -94,7 +94,7 @@ function AdminProductManagePage() {
           商品一覧
           {!isLoading && !error && <span className="count">（全{filteredProducts.length}件）</span>}
         </h2>
-        {isLoading && <p>読み込み中...</p>}
+        {isLoading && <p className="stack-loading">読み込み中...</p>}
         {error && <p>{error}</p>}
         {!isLoading && !error && products.length === 0 && <p>商品はまだありません。</p>}
         {!isLoading && !error && products.length > 0 && filteredProducts.length === 0 && <p>該当する商品が見つかりませんでした。</p>}

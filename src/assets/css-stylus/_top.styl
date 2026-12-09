@@ -48,7 +48,7 @@
 			top: 0
 			left: 0
 			width: 100%
-			height: 300px
+			height: 100%
 			opacity: 0.15
 			.item
 				width: 25%
@@ -100,20 +100,43 @@
 
 
 
-/*
- *	width: ~768px
- */
-
-@media (max-width: 768px)
-	// 
 
 
+	/*
+	 *	width: ~1039px
+	 */
+	@media (max-width: 1039px)
+	
+		.product-fv
+			height: 250px
+	
+		.product-content
+			gap: 30px
+			margin: 30px 30px 0
+			
+			.product-category
+				width: calc( 60% - 15px )
+
+			.product-subContent
+				width: calc( 40% - 15px )
 
 
 
-/*
- *	width: ~600px
- */
 
-@media (max-width: 600px)
-	// 
+	/*
+	 *	width: ~768px
+	 */
+
+	@media (max-width: 768px)
+		//
+
+
+
+
+
+	/*
+	 *	width: ~600px
+	 */
+
+	@media (max-width: 600px)
+		// 
