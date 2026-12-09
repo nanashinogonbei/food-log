@@ -56,8 +56,19 @@ function ImagePage() {
     }
   }, [userId])
 
-  const visiblePhotos = photos.slice(0, visibleCount)
-  const hasMore = visibleCount < photos.length
+  // 商品ID毎にまとめる（photos は新しい投稿順のため、商品は最新の投稿がある順、商品内の画像も新しい順になる）
+  const groups: { productId: number; productName: string; photos: UserProductPhoto[] }[] = []
+  for (const photo of photos) {
+    const group = groups.find((item) => item.productId === photo.productId)
+    if (group) {
+      group.photos.push(photo)
+    } else {
+      groups.push({ productId: photo.productId, productName: photo.productName, photos: [photo] })
+    }
+  }
+
+  const visibleGroups = groups.slice(0, visibleCount)
+  const hasMore = visibleCount < groups.length
 
   return (
     <div id="l-content">
@@ -80,7 +91,7 @@ function ImagePage() {
 			
         <h2 className="heading -typeB">
           投稿した商品画像
-          {!isLoading && !error && <span className="count">（全{photos.length}件）</span>}
+          {!isLoading && !error && <span className="count">（{groups.length}商品・全{photos.length}枚）</span>}
         </h2>
 				
         {isLoading && <p>読み込み中...</p>}
@@ -88,22 +99,26 @@ function ImagePage() {
         {!isLoading && !error && photos.length === 0 && <p className="stack-error">まだ商品画像を投稿していません。</p>}
 
         <ul className="list-image">
-          {visiblePhotos.map((photo) => (
-            <li key={photo.id} className={`item -${photo.status}`}>
-              <figure>
-                {photo.url ? (
-                  <img src={`${PHOTO_BASE_URL}${photo.url}`} alt={photo.productName} />
-                ) : (
-                  <span className="elem-noImage">却下された画像</span>
-                )}
-              </figure>
-              <div className="cluster-txt">
-                <p className="name">
-                  <Link to={`/product/${photo.productId}`} className="elem-link -typeA">{photo.productName}</Link>
-                </p>
-                <p className="date">{formatJapaneseDate(photo.createdAt)} 投稿</p>
-              </div>
-              {photo.status !== 'approved' && <span className="status">{STATUS_LABELS[photo.status]}</span>}
+          {visibleGroups.map((group) => (
+            <li key={group.productId} className="item">
+              <p className="name">
+                <Link to={`/product/${group.productId}`} className="elem-link -typeA">{group.productName}</Link>
+              </p>
+              <ul className="stack-photos">
+                {group.photos.map((photo) => (
+                  <li key={photo.id} className={`photo -${photo.status}`}>
+                    <figure>
+                      {photo.url ? (
+                        <img src={`${PHOTO_BASE_URL}${photo.url}`} alt={group.productName} />
+                      ) : (
+                        <span className="elem-noImage">却下された画像</span>
+                      )}
+                    </figure>
+                    <p className="date">{formatJapaneseDate(photo.createdAt)} 投稿</p>
+                    {photo.status !== 'approved' && <span className="status">{STATUS_LABELS[photo.status]}</span>}
+                  </li>
+                ))}
+              </ul>
             </li>
           ))}
         </ul>
