@@ -270,17 +270,35 @@ function ProductPage() {
 								<p className="elem-score">{valuation.scoreLabel}</p>
 								<p className="elem-comment">{valuation.comment}</p>
 								<div className="stack-purchaseInfo">
-									<p className="elem-date">
-										投稿日: {formatJapaneseDate(valuation.createdAt)}
-										{valuation.updatedAt && <>（更新日: {formatJapaneseDate(valuation.updatedAt)}）</>}
-									</p>
-									{valuation.purchasePrice && <p className="elem-price">購入金額: {valuation.purchasePrice}円</p>}
-									{valuation.purchaseRegion && <p className="elem-area">購入地域: {valuation.purchaseRegion}</p>}
-									{valuation.purchaseType !== null && (
-										<p className="elem-place">
-											購入場所: <PlaceValue valuation={valuation} />
-										</p>
-									)}
+									<table className="table -typeB">
+										<tbody>
+											<tr>
+												<th>投稿日：</th>
+												<td>
+													{formatJapaneseDate(valuation.createdAt)}
+													{valuation.updatedAt && <><br />（更新日: {formatJapaneseDate(valuation.updatedAt)}）</>}
+												</td>
+											</tr>
+											{valuation.purchasePrice && (
+												<tr>
+													<th>購入金額：</th>
+													<td>{valuation.purchasePrice}円</td>
+												</tr>
+											)}
+											{valuation.purchaseRegion && (
+												<tr>
+													<th>購入地域：</th>
+													<td>{valuation.purchaseRegion}</td>
+												</tr>
+											)}
+											{valuation.purchaseType !== null && (
+												<tr>
+													<th>購入場所：</th>
+													<td><PlaceValue valuation={valuation} /></td>
+												</tr>
+											)}
+										</tbody>
+									</table>
 								</div>
 							</div>
 							<div className="cluster-action">
