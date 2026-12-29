@@ -24,15 +24,15 @@
 		margin: 60px 0
 
 	.product-pickup
-	
+
 		.heading
 			margin-bottom: 20px
 			font-size: 28px
-	
+
 		.stack-tabs
 			.item
 				font-size: 16px
-	
+
 		.stack-list
 			display: flex
 			flex-wrap: wrap
@@ -56,14 +56,17 @@
 
 
 #CATEGORY-SMALL
-	
+
+	h1
+		margin-bottom: 60px
+
 	.product-content
 		display: flex
 		gap: 0 4%
 
 		.cluster-side
-			width: 25%
-			
+			width: 250px
+
 			.stack-categoryList
 				padding: 10px
 				background-color: bg-c
@@ -84,27 +87,58 @@
 						background-color: bg-hc
 
 		.cluster-main
-			width: 71%
+			width: calc( 100% - 4% - 250px )
 
 	.stack-card
-		.item
+		> .item
+			border-bottom: 1px solid border-c
+			&:first-child
+				border-top: 1px solid border-c
 			.inner
 				display: flex
 				align-items: center
 				gap: 4%
 				padding: 30px 0
-				border-bottom: 1px dashed border-c
 				.cluster-img
-					width: 30%
-					text-align: center
 					img
-						max-height: 150px
+						width: 150px
+						height: 150px
+						object-fit: contain
 				.cluster-txt
-					width: 66%
+					width: calc( 100% - 4% - 150px )
 					.elem-name
 						margin-bottom: 10px
 						font-size: 24px
 						font-weight: bold
+					.elem-distributor
+						font-size: 16px
+					.stack-valuationCount
+						display: flex
+						flex-wrap: wrap
+						align-items: center
+						gap: 0 6px
+						margin-top: 30px
+						font-size: 12px
+						.item
+							padding: 4px 10px 5px
+							border: 1px solid
+							border-radius: 4px
+							&.-positive
+								color: #FF8233
+								border-color: #FFD0B2
+							&.-comment
+								border-color: border-c
+							&.-negative
+								color: #532EE5
+								border-color: #D6CCFF
+							.icon
+								width: 14px
+								margin-right: 4px
+								vertical-align: -3px
+							.num
+								vertical-align: -1px
+								font-size: 14px
+								font-weight: bold
 
 
 
@@ -116,15 +150,7 @@
 @media (max-width: 1039px)
 
 	#CATEGORY-SMALL
-		
-		.product-content
-			gap: 0 30px
-			
-			.cluster-side
-				width: calc( 30% - 15px )
-				
-			.cluster-main
-				width: calc( 70% - 15px )
+		//
 
 
 
@@ -133,9 +159,21 @@
  */
 
 @media (max-width: 768px)
-	// 
 
+	#CATEGORY-SMALL
+		.product-content
+			.cluster-side
+				width: 230px
 
+		.stack-card > .item .inner
+			.cluster-img
+				img
+					width: 100px
+					height: 100px
+			.cluster-txt .stack-valuationCount
+				flex-direction: column
+				align-items: flex-start
+				gap: 5px 0
 
 
 
@@ -144,4 +182,74 @@
  */
 
 @media (max-width: 600px)
-	// 
+
+	#CATEGORY-BIG,
+	#CATEGORY-MIDDLE
+
+		.product-pickup
+
+			.heading
+				font-size: 20px
+
+			.stack-tabs
+				.item
+					font-size: 12px
+
+			.stack-list
+				flex-direction: column
+				padding: 10px
+				.item
+					width: 100%
+					a
+						padding: 10px
+
+
+
+	#CATEGORY-SMALL
+
+		h1
+			margin-bottom: 30px
+
+		.product-content
+			flex-direction: column-reverse
+			gap: 30px
+
+			.cluster-side
+				width: 100%
+
+				.stack-categoryList
+					.item
+						a
+							padding: 15px 15px 15px 33px
+							background: url(/assets/img/icon-arrow-typeA.svg) no-repeat 15px 17px / 12px auto
+
+			.cluster-main
+				width: 100%
+
+		.stack-card
+			> .item
+				.inner
+					gap: 4%
+					padding: 20px 0
+					.cluster-img
+						img
+							width: 100px
+							height: 100px
+					.cluster-txt
+						width: calc( 100% - 4% - 100px )
+						.elem-name
+							margin-bottom: 10px
+							font-size: 18px
+						.elem-distributor
+							font-size: 12px
+						.stack-valuationCount
+							gap: 5px
+							margin-top: 15px
+							font-size: 10px
+							.item
+								padding: 4px 6px 5px
+								.icon
+									width: 12px
+									vertical-align: -2px
+								.num
+									font-size: 12px

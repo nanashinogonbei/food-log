@@ -48,6 +48,8 @@ export interface ProductSummary {
   photoDetails: ProductPhotoDetail[]
   /** 商品を申請したユーザー（取得できない場合は null） */
   requester: ProductRequester | null
+  /** 商品ごとのコメント数（ポジティブ=好き・大好き / コメントのみ / ネガティブ=イマイチ） */
+  valuationCounts: { positive: number; comment: number; negative: number }
 }
 
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL ?? '/api'

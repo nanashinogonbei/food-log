@@ -123,7 +123,7 @@
 					border-bottom: 1px solid #555
 					background-color: #888
 
-.stack-linkLink
+.stack-linkList
 	&.-typeA
 		display: flex
 		flex-wrap: wrap
@@ -568,6 +568,15 @@ select
 	* headline
 	********************/
 
+	.heading
+		&.-typeA
+			font-size: 28px
+		&.-typeB
+			font-size: 18px
+		&.-typeC
+			font-size: 20px
+		&.-typeD
+			font-size: 14px
 
 
 
@@ -576,8 +585,46 @@ select
 	* list
 	********************/
 
+	.stack-linkList
+		&.-typeA
+			gap: 12px 10px
+			padding-bottom: 2px
+			.item
+				a
+					padding: 15px 15px 15px 27px
+					background: url(/assets/img/icon-arrow-typeA.svg) no-repeat 10px 17px / 12px auto
+
+	.list-autocomplete
+		top: 60px
+		.item
+			img
+				width: 30px
+				height: 30px
 
 
+
+	/********************
+	* box
+	********************/
+
+	.stack-tabs
+		.item
+			font-size: 12px
+
+	.product-pickup
+
+		.stack-list
+			.item
+				.cluster-txt
+					.elem-ranking
+						font-size: 10px
+					.elem-score
+						font-size: 11px
+					.elem-comment
+						font-size: 11px
+					.elem-count,
+					.elem-date
+						font-size: 10px
 
 
 	/********************

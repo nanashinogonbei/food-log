@@ -16,7 +16,7 @@ function AdminPage() {
       </div>
 
       <h1 className="heading -typeA">管理者ページ</h1>
-      <ul className="stack-linkLink -typeA">
+      <ul className="stack-linkList -typeA">
         <li className="item"><NavLink to="/admin/product-approval" className={({ isActive }) => (isActive ? '-active' : '')}>商品承認 管理</NavLink></li>
         <li className="item"><NavLink to="/admin/product" className={({ isActive }) => (isActive ? '-active' : '')}>商品 管理</NavLink></li>
         <li className="item"><NavLink to="/admin/image" className={({ isActive }) => (isActive ? '-active' : '')}>商品画像 管理</NavLink></li>

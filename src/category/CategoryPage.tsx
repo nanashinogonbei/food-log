@@ -41,7 +41,7 @@ function CategoryPage() {
         {category.name}
       </div>
       <h1 className="heading -typeA">{category.name}</h1>
-      <ul className="stack-linkLink -typeA">
+      <ul className="stack-linkList -typeA">
         {middleCategories.map((middleCategory) => (
           <li key={middleCategory.slug} className="item">
             <Link to={`/category/${category.label}/${middleCategory.label}`}>

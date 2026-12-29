@@ -48,6 +48,21 @@ buttonStyle()
 			border-bottom: 1px solid #555
 			background-color: #888
 
+buttonStyleSP()
+	button
+		&::before
+			width: 11px
+			height: 11px
+			margin-right: 5px
+	.button-edit
+		&::before
+			background: url(/assets/img/icon-edit.svg) no-repeat center center / auto 11px
+	.button-delete
+		&::before
+			background: url(/assets/img/icon-delete.svg) no-repeat center center / auto 11px
+
+
+
 cfix()
 	zoom: 1
 	&:after

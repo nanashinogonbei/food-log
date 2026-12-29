@@ -13,10 +13,10 @@
 	.product-info
 		display: flex
 		gap: 4%
-		
+
 		.cluster-img
 			width: 35%
-			
+
 			.stack-imgMain
 				display: flex
 				flex-direction: column
@@ -81,15 +81,16 @@
 				align-items: center
 				gap: 15px
 				margin-top: 15px
-				
+
 				.stack-photoRequest
+					line-height: 1.5
 					font-size: 14px
 					&.-login
 						font-size: 12px
 					.elem-link
 						padding-left: 25px
 						background: url(/assets/img/icon-upload.svg) no-repeat 0 4px / 20px auto
-				
+
 				.stack-carouselButton
 					display: flex
 					gap: 5px
@@ -102,7 +103,7 @@
 						border-radius: 50%
 						color: #fff
 						font-size: 8px
-						background-color: #000
+						background-color: #333
 						cursor: pointer
 						&:hover:not(:disabled)
 							background-color: main-c
@@ -112,7 +113,7 @@
 
 		.cluster-txt
 			width: 61%
-			
+
 			.stack-catgory
 				margin-bottom: 20px
 				font-size: 14px
@@ -125,13 +126,13 @@
 
 			.stack-price
 				margin-bottom: 30px
-					
+
 			.stack-company
 				display: grid
 				grid-template-columns: repeat(2, 1fr)
 				gap: 5%
 
-			
+
 	// 商品画像の申請画面
 	.stack-photoRequestModal
 		display: flex
@@ -184,11 +185,11 @@
 		padding: 13px 0 15px
 		text-align: center
 		background-color: bg-c
-	
-	
+
+
 	.product-valuation
 		margin-top: 60px
-	
+
 		.stack-tabs
 			.item
 				padding: 15px
@@ -206,7 +207,7 @@
 				margin-top: 15px
 				padding: 20px
 				border: 1px solid border-c
-				
+
 				.cluster-content
 					width: calc( 100% - 150px )
 					.elem-user
@@ -224,7 +225,7 @@
 						font-size: 14px
 						p+p
 							margin-top: 5px
-						
+
 				.cluster-action
 					.elem-actions
 						display: flex
@@ -242,7 +243,7 @@
  */
 
 @media (max-width: 768px)
-	// 
+	//
 
 
 
@@ -253,4 +254,101 @@
  */
 
 @media (max-width: 600px)
-	// 
+	#PRODUCT
+
+		#l-content
+			margin: 30px 15px
+
+
+		.product-info
+			flex-direction: column
+			gap: 30px
+
+
+			.cluster-img
+				width: 100%
+
+				.stack-imgMain
+					img
+						height: 200px
+
+				.stack-buttons
+
+					.stack-photoRequest
+						margin: 0 auto
+						font-size: 12px
+						&.-login
+							font-size: 10px
+						.elem-link
+							padding-left: 20px
+							background: url(/assets/img/icon-upload.svg) no-repeat 0 4px / 16px auto
+
+					.stack-carouselButton
+						gap: 15px
+						margin: 0 auto
+						.button-prev,
+						.button-next
+							width: 20px
+							height: 20px
+							font-size: 6px
+
+
+			.cluster-txt
+				width: 100%
+
+				.stack-catgory
+					font-size: 10px
+
+				.elem-requester
+					margin-bottom: 25px
+					font-size: 10px
+
+				.stack-price
+					margin-bottom: 25px
+
+				.stack-company
+					gap: 15px
+
+
+		.product-valuation
+			margin-top: 40px
+
+			.stack-tabs
+				.item
+					padding: 12px 5px
+					font-size: 12px
+
+			.elem-noneTxt
+				padding: 30px
+
+			.stack-listValuation
+				.item
+					gap: 15px
+					margin-top: 10px
+					padding: 15px
+
+					.cluster-content
+						width: calc( 100% - 70px )
+						.elem-user
+							margin-bottom: 18px
+							font-size: 16px
+						.elem-score
+							margin-bottom: 4px
+							font-size: 20px
+							font-weight: bold
+						.elem-comment
+							margin-bottom: 10px
+							line-height: 1.6
+						.stack-purchaseInfo
+							color: #808080
+							font-size: 14px
+							p+p
+								margin-top: 5px
+
+					.cluster-action
+						.elem-actions
+							flex-direction: column
+							buttonStyleSP()
+							button
+								width: 70px
+								height: 36px

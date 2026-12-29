@@ -126,6 +126,11 @@ function SubCategoryPage() {
 							<div className="cluster-txt">
 								<p className="elem-name">{product.name}</p>
 								<p className="elem-distributor">販売会社:{product.distributor}</p>
+								<ul className="stack-valuationCount" aria-label="コメント数">
+									<li className="item -positive"><img className="icon" src="/assets/img/icon-positive.svg" />ポジティブ：<span className="num">{product.valuationCounts.positive}</span></li>
+									<li className="item -comment"><img className="icon" src="/assets/img/icon-comment.svg" />コメントのみ：<span className="num">{product.valuationCounts.comment}</span></li>
+									<li className="item -negative"><img className="icon" src="/assets/img/icon-negative.svg" />ネガティブ：<span className="num">{product.valuationCounts.negative}</span></li>
+								</ul>
 							</div>
 							</Link>
 						</div>

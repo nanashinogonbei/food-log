@@ -91,7 +91,7 @@ function TopPage() {
 								<h2 class="heading">
 								  <Link to={`/category/${category.label}`}>{category.name}</Link>
 								</h2>
-								<ul className="stack-linkLink -typeA">
+								<ul className="stack-linkList -typeA">
 								  {middleCategories.map((middleCategory) => (
 									<li className="item">
 										<Link

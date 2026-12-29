@@ -315,7 +315,7 @@ function handleSearchProductsByName(string $name, bool $publicOnly = false): voi
  * 商品レコードの配列に写真URLを付与し、フロントに返すJSON形式に整形する。
  *
  * @param list<array{id:int|string,name:string,category1:int|string|null,category2:int|string|null,distributor:string,manufacturing:string|null,status:string,created_at:string}> $products
- * @return list<array{id:int,name:string,category1:?string,category2:?string,distributor:string,manufacturing:?string,status:string,createdAt:string,photos:list<string>,photoDetails:list<array{url:string,createdAt:string,userId:string,userDisplayName:?string}>,requester:?array{userId:string,userDisplayName:?string}}>
+ * @return list<array{id:int,name:string,category1:?string,category2:?string,distributor:string,manufacturing:?string,status:string,createdAt:string,photos:list<string>,photoDetails:list<array{url:string,createdAt:string,userId:string,userDisplayName:?string}>,requester:?array{userId:string,userDisplayName:?string},valuationCounts:array{positive:int,comment:int,negative:int}}>
  */
 function attachPhotosAndFormat(PDO $pdo, array $products): array
 {
@@ -383,7 +383,30 @@ function attachPhotosAndFormat(PDO $pdo, array $products): array
         }
     }
 
-    return array_map(static function (array $row) use ($photosByProductId, $photoDetailsByProductId, $requesterByProductId): array {
+    // 商品ごとのコメント（評価）数。ポジティブ=好き・大好き / コメントのみ / ネガティブ=イマイチ
+    $valuationCountsByProductId = [];
+
+    if (count($productIds) > 0) {
+        $countStmt = $pdo->prepare(
+            "SELECT product_id, score, COUNT(*) AS valuation_count
+             FROM product_valuations
+             WHERE product_id IN ($photoPlaceholders)
+             GROUP BY product_id, score"
+        );
+        $countStmt->execute($productIds);
+
+        foreach ($countStmt->fetchAll() as $countRow) {
+            $countKey = match ($countRow['score']) {
+                'like', 'love' => 'positive',
+                'comment' => 'comment',
+                default => 'negative',
+            };
+            $valuationCountsByProductId[(int) $countRow['product_id']][$countKey] =
+                ($valuationCountsByProductId[(int) $countRow['product_id']][$countKey] ?? 0) + (int) $countRow['valuation_count'];
+        }
+    }
+
+    return array_map(static function (array $row) use ($photosByProductId, $photoDetailsByProductId, $requesterByProductId, $valuationCountsByProductId): array {
         $productId = (int) $row['id'];
 
         return [
@@ -398,6 +421,11 @@ function attachPhotosAndFormat(PDO $pdo, array $products): array
             'photos' => $photosByProductId[$productId] ?? [],
             'photoDetails' => $photoDetailsByProductId[$productId] ?? [],
             'requester' => $requesterByProductId[$productId] ?? null,
+            'valuationCounts' => [
+                'positive' => $valuationCountsByProductId[$productId]['positive'] ?? 0,
+                'comment' => $valuationCountsByProductId[$productId]['comment'] ?? 0,
+                'negative' => $valuationCountsByProductId[$productId]['negative'] ?? 0,
+            ],
         ];
     }, $products);
 }

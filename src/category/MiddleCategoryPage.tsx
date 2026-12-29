@@ -51,7 +51,7 @@ function MiddleCategoryPage() {
 			{middleCategory.name}
 		</div>
 		<h1 className="heading -typeA">{middleCategory.name}</h1>
-		<ul className="stack-linkLink -typeA">
+		<ul className="stack-linkList -typeA">
 			{subCategories.map((subCategory) => (
 			<li className="item">
 			<Link
